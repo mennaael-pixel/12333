@@ -3,126 +3,224 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Surprise ♡</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doors for Mai</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background: #fff8fa;
-  color: #9b667c;
+  background: #f9dfe0;
   font-family: Georgia, serif;
+  color: #bd7183;
+}
+
+#home {
+  min-height: 100svh;
   display: flex;
-  justify-content: center;
   align-items: center;
-  text-align: center;
-  overflow-x: hidden;
+  justify-content: center;
+  padding: 12px;
+  overflow: hidden;
 }
 
-.container {
-  padding: 35px 22px;
-  max-width: 430px;
+.design {
+  position: relative;
+  width: min(100%, 850px);
+  aspect-ratio: 1199 / 1312;
+  transition: opacity .7s ease, transform 1s ease;
+}
+
+.design img {
+  display: block;
   width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
-.bow {
-  font-size: 65px;
-  margin-bottom: 15px;
-}
-
-h1 {
-  font-size: 36px;
-  font-weight: normal;
-  color: #c77d9d;
-}
-
-p {
-  font-size: 16px;
-  line-height: 1.8;
-  color: #a78391;
-}
-
-button {
-  background: #e9b8cb;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  padding: 15px 28px;
-  font-size: 16px;
-  margin-top: 20px;
+#openDoor {
+  position: absolute;
+  left: 30%;
+  top: 79.2%;
+  width: 40%;
+  height: 8%;
+  border: 0;
+  border-radius: 60px;
+  background: transparent;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-button:active {
-  transform: scale(.96);
+.design.leaving {
+  opacity: 0;
+  transform: scale(1.08);
 }
 
-#surprise {
+#surprises {
   display: none;
-  margin-top: 30px;
-  padding: 22px;
-  background: white;
-  border: 1px solid #f2dce5;
-  border-radius: 20px;
-  animation: appear .7s ease;
+  min-height: 100svh;
+  padding: 55px 18px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #fff9f3, transparent 70%),
+    linear-gradient(145deg,#fce4e3,#f6d0d6);
+  animation: appear 1s ease;
 }
 
 @keyframes appear {
-  from {opacity: 0; transform: translateY(15px);}
-  to {opacity: 1; transform: translateY(0);}
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-footer {
-  margin-top: 45px;
+h1 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-style: italic;
+  font-size: clamp(35px,7vw,55px);
+  color: #bd7183;
+}
+
+.subtitle {
+  font-size: 19px;
+  margin-bottom: 35px;
+}
+
+.grid {
+  max-width: 800px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.mini {
+  min-height: 125px;
+  border: 2px solid #e7b2bb;
+  border-radius: 100px 100px 8px 8px;
+  background: linear-gradient(140deg,#f9d8da,#e9aab5);
+  color: #fffaf3;
+  font: 24px Georgia,serif;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #c78d9830;
+  transition: transform .3s;
+}
+
+.mini:hover {
+  transform: translateY(-5px);
+}
+
+.mini small {
+  display: block;
+  margin-top: 8px;
   font-size: 13px;
-  color: #c69aaa;
+}
+
+#popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #70404a70;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.popup-card {
+  background: #fff4ef;
+  border: 2px solid #e5b1b8;
+  border-radius: 140px 140px 15px 15px;
+  padding: 45px 25px;
+  width: min(100%,350px);
+}
+
+.popup-card h2 {
+  font-weight: normal;
+  font-style: italic;
+}
+
+.popup-card button {
+  border: 0;
+  background: #d58c9a;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 28px;
+  font: inherit;
+}
+
+@media(max-width:500px) {
+  #home { padding: 0; }
+  .grid { gap: 9px; }
+  .mini { min-height: 105px; font-size: 19px; }
 }
 </style>
 </head>
 
 <body>
-<div class="container">
 
-  <div class="bow">🎀</div>
-
-  <p>A little something made just for you</p>
-
-  <h1>Your own little world ♡</h1>
-
-  <p>
-    Because someone as special as you
-    deserves a little magic.
-  </p>
-
-  <button onclick="openGift()">
-    Open your surprise ♡
-  </button>
-
-  <div id="surprise">
-    <div style="font-size:40px">💌</div>
-    <h2>A little note for you</h2>
-    <p>
-      Happy Birthday, beautiful soul!
-      This little space was made with
-      lots of love, just for you.
-    </p>
-    <div>♡ 🎀 ♡</div>
+<main id="home">
+  <div class="design" id="design">
+    <img src="homepage-design.png"
+         alt="A little something made just for you">
+    <button id="openDoor"
+            aria-label="Open your surprise"
+            onclick="enterWorld()"></button>
   </div>
+</main>
 
-  <footer>
-    Made with love, just for you ♡
-  </footer>
+<section id="surprises">
+  <h1>21 little surprises</h1>
+  <p class="subtitle">A little door for every special moment</p>
+  <div class="grid" id="grid"></div>
+</section>
 
+<div id="popup" onclick="closePopup(event)">
+  <div class="popup-card">
+    <h2 id="popupTitle">A little surprise</h2>
+    <p id="popupText">Something special is waiting for you.</p>
+    <button onclick="closePopup()">Close</button>
+  </div>
 </div>
 
 <script>
-function openGift() {
-  document.getElementById("surprise").style.display = "block";
+function enterWorld() {
+  const design = document.getElementById('design');
+
+  design.classList.add('leaving');
+
+  setTimeout(() => {
+    document.getElementById('home').style.display = 'none';
+    document.getElementById('surprises').style.display = 'block';
+    window.scrollTo(0,0);
+  }, 850);
+}
+
+const grid = document.getElementById('grid');
+
+for (let i = 1; i <= 21; i++) {
+  const button = document.createElement('button');
+  button.className = 'mini';
+  button.innerHTML = `${i}<small>Open me</small>`;
+
+  button.onclick = () => {
+    document.getElementById('popupTitle').textContent =
+      `Surprise ${i}`;
+
+    document.getElementById('popupText').textContent =
+      'Your special surprise will be added here.';
+
+    document.getElementById('popup').style.display = 'flex';
+  };
+
+  grid.appendChild(button);
+}
+
+function closePopup(event) {
+  if (!event || event.target.id === 'popup' ||
+      event.target.tagName === 'BUTTON') {
+    document.getElementById('popup').style.display = 'none';
+  }
 }
 </script>
 
